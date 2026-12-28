@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs Hub / රැකියා දැන්වීම් 2024</title>
+    <meta name="description" content="Find flexible typing, ads share, graphic design, and voice marketing jobs. ස්වයං රැකියා සහ නම්‍යශීලී රැකියා අවස්ථා.">
+    
+    <style>
+        /* =========================================
+           CSS VARIABLES & RESET
+           ========================================= */
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --primary: #4f46e5; /* Indigo */
+            --primary-hover: #4338ca;
+            --accent: #10b981; /* Emerald */
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =========================================
+           LAYOUT & TYPOGRAPHY
+           ========================================= */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* =========================================
+           JOB GRID & CARDS
+           ========================================= */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .job-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .job-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .job-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        /* Thumbnail Slot */
+        .card-thumb {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #e0e7ff 0%, #d1fae5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .job-tag {
+            display: inline-block;
+            background: #ecfdf5;
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            width: fit-content;
+        }
+
+        .job-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .job-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .btn-apply {
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-apply:hover {
+            background: var(--primary-hover);
+        }
+
+        /* =========================================
+           MODAL STYLES
+           ========================================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 450px;
+            padding: 2rem;
+            position: relative;
+            transform: scale(0.95);
+            transition: var(--transition);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+            line-height: 1;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-main);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background: #059669;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 1rem;
+            background: #ecfdf5;
+            color: var(--accent);
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 640px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<script data-cfasync="false" src="https://abscloud.org/1/eb5b164e45581f882c0e9b4eff7dc8ba"></script>
+</head>
+<body>
+<script>
+  atOptions = {
+    'key' : 'e120095d16d13df14843fd8075993159',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/e120095d16d13df14843fd8075993159"></script>
+
+    <div class="container">
+        <header>
+            <h1>Jobs Hub / රැකියා දැන්වීම්</h1>
+            <p>නම්‍යශීලී සහ විශ්වාසදායක ආදායම් මාර්ග. Flexible and trusted income opportunities for everyone.</p>
+        </header>
+
+        <main class="jobs-grid" id="jobsGrid">
+            <!-- Job cards will be injected here by JavaScript -->
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Jobs Hub. සියලු හිමිකම් ඇවිරිණි. / All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">මෙය දැන්වීම් අරමුණු සඳහා පමණක් වන පිටුවකි. / This page is for promotional purposes only.</p>
+        </footer>
+    </div>
+
+    <!-- Apply Modal -->
+    <div class="modal-overlay" id="applyModal">
+        <div class="modal-content">
+            <button class="modal-close no-ad" aria-label="Close modal">&times;</button>
+            <h2 class="modal-title" id="modalJobTitle">Job Title</h2>
+            <p class="modal-subtitle" id="modalJobDesc">Job description goes here.</p>
+            
+            <form id="applyForm">
+                <div class="form-group">
+                    <label for="applicantName">ඔබේ නම / Your Name</label>
+                    <input type="text" id="applicantName" required placeholder="නම ඇතුලත් කරන්න">
+                </div>
+                <div class="form-group">
+                    <label for="applicantPhone">දුරකථන අංකය / Phone Number</label>
+                    <input type="tel" id="applicantPhone" required placeholder="07X XXX XXXX">
+                </div>
+                <button type="submit" class="btn-submit">ඉල්ලුම්පත යවන්න / Submit Application</button>
+            </form>
+            
+            <div class="success-message" id="successMessage">
+                ✅ ඉල්ලුම්පත සාර්ථකව ලැබුණි! / Application Submitted Successfully!
+            </div>
+        </div>
+    </div>
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/4f6ef78b62aab3da6fc645929ba10041"></script>
+<div id="container-4f6ef78b62aab3da6fc645929ba10041"></div>
+
+    <script>
+        /* =========================================
+           CONFIGURATION & CONSTANTS
+           ========================================= */
+        
+        // TODO: This is the exact direct link URL as requested.
+        const DIRECT_LINK_URL = "https://full-measure.org/4/4336cd4f535d4cda38a566dffb18fbb7";
+        
+        // Cooldown in milliseconds (15 seconds) to prevent aggressive popups 
+        // and allow smooth UI interactions (typing, closing modals, etc.)
+        const AD_COOLDOWN_MS = 15000;
+        let lastAdTriggerTime = 0;
+
+        // Thumbnail placeholders array. 
+        // Leave as empty string "" to use the default gradient fallback, 
+        // or paste your own image URL (e.g., "https://example.com/image.jpg").
+        const THUMBNAILS = [
+            "", // 1. Typing Job (Fallback gradient)
+            "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=250&fit=crop", // 2. Ads Share
+            "", // 3. Social Media Follow (Fallback gradient)
+            "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=400&h=250&fit=crop", // 4. Graphic Design
+            "", // 5. Suwan Rakiya (Fallback gradient)
+            "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=400&h=250&fit=crop"  // 6. Voice Marketing
+        ];
+
+        // Exact 6 Jobs Data
+        const JOBS_DATA = [
+            {
+                id: 1,
+                title: "Typing Job / ටයිපින් රැකියා",
+                tag: "Remote / නිවසේ සිට",
+                desc: "Simple data entry and typing tasks. No prior experience needed. Flexible working hours. / සුළු දත්ත ඇතුලත් කිරීමේ රැකියාවක්.",
+                details: "ඔබට නිවසේ සිටම පරිගණකය හෝ ජංගම දුරකථනය භාවිතා කර මෙම රැකියාව සිදු කළ හැක. දිනපතා ගෙවීම් සිදුකෙරේ."
+            },
+            {
+                id: 2,
+                title: "Ads Share / දැන්වීම් බෙදාගැනීම",
+                tag: "Part-time / අර්ධ කාලීන",
+                desc: "Share promotional ads on your social media and earn daily commissions. / සමාජ මාධ්‍ය හරහා දැන්වීම් බෙදාහැර ආදායමක් උපයන්න.",
+                details: "WhatsApp, Facebook හෝ Telegram හරහා සැලසුම් කරන ලද දැන්වීම් බෙදාහැරීම මගින් ඔබට දිනපතා ආදායමක් ලබා ගත හැක."
+            },
+            {
+                id: 3,
+                title: "Social Media Follow / සමාජ මාධ්‍ය Follow",
+                tag: "Task-based / කාර්ය මතක",
+                desc: "Follow pages, like posts, and leave comments to earn instant rewards. / පිටු Follow කිරීම සහ Like කිරීම මගින් ආදායම.",
+                details: "සමාජ මාධ්‍ය ජනප්‍රිය කිරීමේ ව්‍යාපෘතියක කොටසක් ලෙස මෙය සිදුකෙරේ. ඉතා සරල ක්‍රමවේදයකි."
+            },
+            {
+                id: 4,
+                title: "Graphic Design / ග්‍රැෆික් ඩිසයින්",
+                tag: "Freelance / නිදහස් වෘත්තික",
+                desc: "Create banners, logos, and social media posts for clients. / නිර්මාණශීලී පසුබිමක් ඇති අයට ඉතා යෝග්‍යයි.",
+                details: "Canva හෝ Photoshop භාවිතා කර නිර්මාණ සිදු කළ හැක. ව්‍යාපෘතිය මත පදනම්ව ගෙවීම් සිදුකෙරේ."
+            },
+            {
+                id: 5,
+                title: "Suwan Rakiya / ස්වයං රැකියා",
+                tag: "Flexible / නම්‍යශීලී",
+                desc: "Start your own small business with our guidance and support system. / ඔබේම කුඩා ව්‍යාපාරයක් ආරම්භ කරන්න.",
+                details: "අවම මුදල් ආයෝජනයකින් ඔබේම ව්‍යාපාරයක් ආරම්භ කිරීමට අවශ්‍ය පුහුණුව සහ සහාය අප විසින් ලබා දේ."
+            },
+            {
+                id: 6,
+                title: "Voice Marketing / වොයිස් මාකටින්",
+                tag: "Commission / කොමිස් මත",
+                desc: "Promote products via voice calls or audio messages and earn high commissions. / හඬ පණිවිඩ මගින් නිෂ්පාදන ප්‍රවර්ධනය.",
+                details: "හොඳ කතා කිරීමේ හැකියාවක් ඇති අයට මෙය ඉතා වාසිදායක වේ. විකුණුම් මත පදනම්ව ඉහළ කොමිස් මුදලක් ලැබේ."
+            }
+        ];
+
+        /* =========================================
+           DIRECT LINK TRIGGER LOGIC
+           ========================================= */
+        function triggerDirectLink() {
+            const now = Date.now();
+            if (now - lastAdTriggerTime >= AD_COOLDOWN_MS) {
+                window.open(DIRECT_LINK_URL, '_blank', 'noopener,noreferrer');
+                lastAdTriggerTime = now;
+                console.log("Direct link triggered. Next trigger allowed in 15s.");
+            }
+        }
+
+        // Global click handler with smart exclusions
+        document.addEventListener('click', (e) => {
+            const target = e.target;
+            const tagName = target.tagName.toLowerCase();
+            
+            // Exclude form inputs, textareas, selects, labels, and close buttons 
+            // to ensure normal UI actions (typing, closing modals) work smoothly.
+            const isFormElement = tagName === 'input' || tagName === 'textarea' || tagName === 'select' || tagName === 'label';
+            const isCloseButton = target.closest('.modal-close') || target.closest('.no-ad');
+            
+            if (!isFormElement && !isCloseButton) {
+                triggerDirectLink();
+            }
+        });
+
+        /* =========================================
+           UI RENDERING & INTERACTION
+           ========================================= */
+        const jobsGrid = document.getElementById('jobsGrid');
+        const modal = document.getElementById('applyModal');
+        const modalTitle = document.getElementById('modalJobTitle');
+        const modalDesc = document.getElementById('modalJobDesc');
+        const applyForm = document.getElementById('applyForm');
+        const successMessage = document.getElementById('successMessage');
+        const closeBtn = document.querySelector('.modal-close');
+
+        // Render Job Cards
+        JOBS_DATA.forEach((job, index) => {
+            const thumbUrl = THUMBNAILS[index];
+            const thumbHTML = thumbUrl 
+                ? `<img src="${thumbUrl}" alt="${job.title}" loading="lazy">` 
+                : `<span>💼</span>`; // Fallback icon
+
+            const card = document.createElement('div');
+            card.className = 'job-card fade-up';
+            card.innerHTML = `
+                <div class="card-thumb">
+                    ${thumbHTML}
+                </div>
+                <div class="card-body">
+                    <span class="job-tag">${job.tag}</span>
+                    <h3 class="job-title">${job.title}</h3>
+                    <p class="job-desc">${job.desc}</p>
+                    <button class="btn-apply apply-btn" data-id="${job.id}">
+                        Apply Now / විස්තර දකින්න →
+                    </button>
+                </div>
+            `;
+            jobsGrid.appendChild(card);
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Modal Open Logic
+        document.querySelectorAll('.apply-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent double-triggering the global click ad logic immediately
+                triggerDirectLink(); // Trigger ad on Apply click
+                
+                const jobId = parseInt(btn.getAttribute('data-id'));
+                const job = JOBS_DATA.find(j => j.id === jobId);
+                
+                if (job) {
+                    modalTitle.textContent = job.title;
+                    modalDesc.textContent = job.details;
+                    successMessage.style.display = 'none';
+                    applyForm.style.display = 'block';
+                    applyForm.reset();
+                    modal.classList.add('active');
+                }
+            });
+        });
+
+        // Modal Close Logic
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeModal();
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Form Submit Logic
+        applyForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            triggerDirectLink(); // Trigger ad on form submission
+            
+            // Simulate submission
+            applyForm.style.display = 'none';
+            successMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                closeModal();
+            }, 2500);
+        });
+
+    </script>
+<script data-cfasync="false" src="https://bauval.org/14/42eb617788dd9f2a95c4c85fb95ab1ef"></script>
+</body>
+</html>
